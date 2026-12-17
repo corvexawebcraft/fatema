@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FATEMA ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#5a0f22,#20040d 55%,#0a0105);color:#ffe9ef;font-family:Montserrat,sans-serif}
+#bg{position:fixed;inset:0}.glow{position:fixed;width:70vmin;height:70vmin;left:50%;top:38%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,70,120,.35),transparent 65%);filter:blur(10px);pointer-events:none}
+main{position:relative;z-index:2;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 16px 20px;text-align:center}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(52px,11vw,96px);line-height:1;background:linear-gradient(180deg,#fff0d6,#f6c177 45%,#e88ca0 75%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(246,193,119,.55))}
+.sub{letter-spacing:.35em;font-size:10px;text-transform:uppercase;color:#f6c177;margin-top:4px}
+#stage{flex:1;width:min(92vw,560px);min-height:0;position:relative}#stage canvas{display:block}
+.card{width:min(92vw,680px);background:rgba(255,255,255,.06);border:1px solid rgba(246,193,119,.35);backdrop-filter:blur(14px);border-radius:22px;padding:14px 18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.card p{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2.6vw,21px);line-height:1.35;font-style:italic}
+button{cursor:pointer;border:1px solid rgba(246,193,119,.7);color:#fff;background:linear-gradient(135deg,#c21847,#7a0c2e);padding:13px 26px;border-radius:999px;font-weight:600;letter-spacing:.12em;box-shadow:0 0 28px rgba(255,60,110,.55);transition:transform .3s}
+button:hover{transform:scale(1.05)}#music{position:fixed;z-index:5;top:14px;right:14px;padding:9px 13px;font-size:12px}
+#reveal{position:fixed;inset:0;z-index:4;display:none;place-items:center;padding:20px;background:rgba(20,0,8,.45);backdrop-filter:blur(3px)}
+#reveal .box{max-width:640px;text-align:center}.bigheart{font-size:110px;line-height:1;filter:drop-shadow(0 0 35px #ff2e63);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+#reveal p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,5vw,38px);line-height:1.3;text-shadow:0 2px 20px #000}
+.petal,.burst{position:fixed;z-index:6;pointer-events:none;will-change:transform,opacity}
+@media(max-height:700px){h1{font-size:48px}.card p{font-size:15px}}
+</style></head><body>
+<canvas id="bg"></canvas><div class="glow"></div>
+<button id="music">♪ Music</button>
+<main>
+<div><h1 id="name">Fatema ❤️</h1><div class="sub">a little garden for you</div></div>
+<div id="stage"></div>
+<div class="card" id="card"><p>Seeing your photo makes me so, so happy. It just feels really good. You are so beautiful, so kind, so sweet — there is truly no one like you. You are the bestest person I have ever met online. This is a little gift for you. I hope you like it, I hope you enjoy it... and I was hoping for so many good and hot snaps from you. ❤️</p></div>
+<button id="open">OPEN MY HEART ❤️</button>
+</main>
+<div id="reveal"><div class="box"><div class="bigheart">❤️</div><p>You told me you wanted to feel special, so this is a little effort from my side, just for you. I hope you like it, Fatema. I hope it made you smile. ❤️</p><br><button onclick="document.getElementById('reveal').style.display='none'">Close</button></div></div>
+<script>
+// Smooth background particles
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');let W,H,parts=[];
+function resize(){W=bg.width=innerWidth;H=bg.height=innerHeight}resize();addEventListener('resize',resize);
+for(let i=0;i<130;i++)parts.push({x:Math.random(),y:Math.random(),s:Math.random()*2+0.4,v:Math.random()*0.00035+0.0001,ph:Math.random()*6.28});
+let last=performance.now();
+function drawBg(now){let dt=Math.min(32,now-last);last=now;bx.clearRect(0,0,W,H);parts.forEach(p=>{p.y-=p.v*dt;if(p.y<0)p.y=1;let tw=.45+.55*Math.abs(Math.sin(now/900+p.ph));bx.beginPath();bx.arc(p.x*W+Math.sin(now/1600+p.ph)*12,p.y*H,p.s,0,7);bx.fillStyle=`rgba(246,193,119,${tw})`;bx.shadowBlur=12;bx.shadowColor='#f6c177';bx.fill()});requestAnimationFrame(drawBg)}requestAnimationFrame(drawBg);
+
+// Three.js bouquet + hearts
+const stage=document.getElementById('stage');
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,0.4,9);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffd9e2,.85));
+const key=new THREE.PointLight(0xffb3c6,2.2,30);key.position.set(3,4,5);scene.add(key);
+const gold=new THREE.PointLight(0xf6c177,1.6,30);gold.position.set(-4,2,4);scene.add(gold);
+const group=new THREE.Group();scene.add(group);
+function heartMesh(color,scale){const s=new THREE.Shape();s.moveTo(0,.35);s.bezierCurveTo(0,.65,-.55,.65,-.55,.25);s.bezierCurveTo(-.55,-.1,0,-.35,0,-.65);s.bezierCurveTo(0,-.35,.55,-.1,.55,.25);s.bezierCurveTo(.55,.65,0,.65,0,.35);const g=new THREE.ExtrudeGeometry(s,{depth:.28,bevelEnabled:true,bevelSize:.09,bevelThickness:.09,bevelSegments:4,curveSegments:24});g.center();const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color,roughness:.18,metalness:.1,clearcoat:1}));m.scale.setScalar(scale);return m}
+const bigHeart=heartMesh(0x8f1038,3.4);bigHeart.position.z=-1.6;bigHeart.material.transparent=true;bigHeart.material.opacity=.55;group.add(bigHeart);
+const hearts=[];
+for(let i=0;i<22;i++){const h=heartMesh(i%2?0xff4d7d:0xd9043d,.22+Math.random()*.4);h.position.set((Math.random()-.5)*6,(Math.random()-.5)*4.5,-.5+Math.random());h.userData={v:.15+Math.random()*.3,ph:Math.random()*6.28,r:(Math.random()-.5)*.8};hearts.push(h);group.add(h)}
+function rose(color){const r=new THREE.Group();const mat=new THREE.MeshPhysicalMaterial({color,roughness:.45,clearcoat:.6,side:THREE.DoubleSide});
+for(let layer=0;layer<4;layer++){const n=5+layer*3;for(let i=0;i<n;i++){const petal=new THREE.Mesh(new THREE.SphereGeometry(.32-layer*.035,16,12,0,Math.PI*1.15,0,Math.PI*.62),mat);const a=i/n*Math.PI*2+layer*.5;petal.position.set(Math.cos(a)*layer*.09,layer*.035,Math.sin(a)*layer*.09);petal.rotation.set(.55-layer*.13,-a,0);petal.scale.set(1,.75,1);r.add(petal)}}
+const center=new THREE.Mesh(new THREE.SphereGeometry(.14,16,16),mat);center.scale.y=.7;r.add(center);return r}
+const bouquet=new THREE.Group();group.add(bouquet);
+const positions=[[0,1.15,.35],[-.85,.85,.1],[.85,.85,.1],[-.45,1.45,-.1],[.45,1.45,-.1],[0,.65,.55],[-1.25,.35,-.2],[1.25,.35,-.2],[-.6,.35,.35],[.6,.35,.35],[0,1.75,-.35]];
+positions.forEach((p,i)=>{const r=rose([0xc40035,0xff4d7d,0xe91e63,0xff7aa2][i%4]);r.position.set(...p);r.rotation.x=-.35;r.scale.setScalar(.95+((i*37)%30)/100);bouquet.add(r);
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,2.2,8),new THREE.MeshStandardMaterial({color:0x1e6b3a,roughness:.6}));stem.position.set(p[0]*.35,p[1]-1.05,-.25);stem.rotation.z=p[0]*.22;bouquet.add(stem)});
+for(let i=0;i<10;i++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(.34,14,10),new THREE.MeshStandardMaterial({color:0x2e8b4f,roughness:.55}));leaf.scale.set(1.5,.28,.55);const a=i/10*6.28;leaf.position.set(Math.cos(a)*1.15,.15+Math.sin(i)*.25,-.15);leaf.rotation.z=a*.35;bouquet.add(leaf)}
+const wrap=new THREE.Mesh(new THREE.ConeGeometry(1.25,2.3,48,1,true),new THREE.MeshPhysicalMaterial({color:0x5a0f2e,roughness:.35,metalness:.25,clearcoat:.8,side:THREE.DoubleSide}));wrap.rotation.x=Math.PI;wrap.position.y=-.85;bouquet.add(wrap);
+const ribbon=new THREE.Mesh(new THREE.TorusGeometry(.42,.09,12,40),new THREE.MeshPhysicalMaterial({color:0xf6c177,roughness:.2,metalness:.9,clearcoat:1}));ribbon.position.set(0,-.55,.75);bouquet.add(ribbon);
+[-1,1].forEach(s=>{const loop=heartMesh(0xf6c177,.55);loop.position.set(s*.42,-.55,.8);loop.rotation.z=s*.9;bouquet.add(loop)});
+function fit(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}fit();addEventListener('resize',fit);
+gsap.from('#name',{y:-40,opacity:0,duration:1.6,ease:'power3.out'});gsap.from('#card',{y:40,opacity:0,duration:1.4,delay:.5,ease:'power3.out'});gsap.from(bouquet.scale,{x:.01,y:.01,z:.01,duration:1.8,ease:'elastic.out(1,.65)'});
+let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*.55;ty=(e.clientY/innerHeight-.5)*.35});
+const clock=new THREE.Clock();
+(function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();mx+=(tx-mx)*.045;my+=(ty-my)*.045;
+group.rotation.y=Math.sin(t*.45)*.28+mx;group.rotation.x=my*.6;group.position.y=Math.sin(t*1.1)*.14;
+bigHeart.scale.setScalar(3.4+Math.sin(t*1.6)*.12);
+hearts.forEach(h=>{h.position.y+=h.userData.v*.008;h.position.x+=Math.sin(t+h.userData.ph)*.0025;h.rotation.y+=h.userData.r*.012;if(h.position.y>2.8)h.position.y=-2.6});
+renderer.render(scene,camera)})();
+
+// Surprise burst + petal rain
+document.getElementById('open').onclick=()=>{
+ document.getElementById('reveal').style.display='grid';
+ for(let i=0;i<180;i++){const el=document.createElement('div');el.className='burst';el.textContent=i%3?'❤️':'💗';el.style.left='50%';el.style.top='55%';el.style.fontSize=(14+Math.random()*30)+'px';document.body.appendChild(el);
+ gsap.to(el,{x:(Math.random()-.5)*innerWidth,y:-Math.random()*innerHeight*.85,rotation:Math.random()*360,opacity:0,duration:2.4+Math.random()*1.6,ease:'power2.out',onComplete:()=>el.remove()})}
+ for(let i=0;i<90;i++){const el=document.createElement('div');el.className='petal';el.textContent='🌸';el.style.left=Math.random()*100+'vw';el.style.top='-40px';el.style.fontSize=(14+Math.random()*22)+'px';document.body.appendChild(el);
+ gsap.to(el,{y:innerHeight+80,x:'+='+(Math.random()*160-80),rotation:Math.random()*540,opacity:.15,duration:3.5+Math.random()*3,delay:Math.random()*1.2,ease:'sine.in',onComplete:()=>el.remove()})}
+};
+// Soft instrumental music (WebAudio, starts only on tap)
+let audioOn=false,ctx,nodes=[];
+document.getElementById('music').onclick=function(){
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const notes=[261.63,329.63,392,523.25,392,329.63];let step=0;
+  const play=()=>{if(!audioOn)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=notes[step++%notes.length];g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(.07,ctx.currentTime+.4);g.gain.linearRampToValueAtTime(0,ctx.currentTime+1.8);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.9);setTimeout(play,950)};window._play=play}
+ audioOn=!audioOn;this.textContent=audioOn?'♪ Music On':'♪ Music';if(audioOn){ctx.resume();window._play()}
+};
+</script></body></html>
